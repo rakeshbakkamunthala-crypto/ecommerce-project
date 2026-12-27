@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Wishlist</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        a {
+            display: inline-block;
+            background: #222;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .remove {
+            background: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>❤️ My Wishlist</h1>
+
+    {% for item in wishlist_items %}
+
+        <div class="product">
+
+            <h2>{{ item.product.name }}</h2>
+
+            <p>{{ item.product.description }}</p>
+
+            <h3>₹{{ item.product.price }}</h3>
+
+            <a href="{% url 'product_detail' item.product.id %}">
+                View Product
+            </a>
+
+            <a class="remove"
+               href="{% url 'remove_from_wishlist' item.product.id %}">
+                Remove
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>Your wishlist is empty.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'product_list' %}">
+        Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

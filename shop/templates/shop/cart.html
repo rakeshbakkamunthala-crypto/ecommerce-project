@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Fashion Store</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+            color: #222;
+        }
+
+        .cart {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .details {
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .price {
+            margin-top: 10px;
+        }
+
+        .total {
+            background: white;
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            margin-right: 10px;
+            padding: 12px 18px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .checkout {
+            background: #2874a6;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cart">
+
+    <h1>🛒 Shopping Cart</h1>
+
+    {% for item in items %}
+
+    <div class="cart-item">
+
+        <div class="item-name">
+            {{ item.product.name }}
+        </div>
+
+        {% if item.variant %}
+
+            {% if item.variant.size %}
+                <p class="details">
+                    <strong>Size:</strong>
+                    {{ item.variant.get_size_display }}
+                </p>
+            {% endif %}
+
+            <p class="details">
+                <strong>Color:</strong>
+                {{ item.variant.color }}
+            </p>
+
+            <p class="details">
+                <strong>Available Stock:</strong>
+                {{ item.variant.stock }}
+            </p>
+
+        {% endif %}
+
+        <p>
+            <strong>Quantity:</strong> {{ item.quantity }}
+        </p>
+
+        <p class="price">
+            <strong>Price:</strong>
+            ₹{{ item.product.price }}
+        </p>
+
+        <p class="price">
+            <strong>Item Total:</strong>
+            ₹{{ item.total_price }}
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h3>Your cart is empty.</h3>
+        <p>Explore our products and add something you like!</p>
+    </div>
+
+    {% endfor %}
+
+    {% if items %}
+
+    <div class="total">
+        Cart Total: ₹{{ total }}
+    </div>
+
+    <a href="{% url 'checkout' %}" class="btn checkout">
+        Proceed to Checkout →
+    </a>
+
+    {% endif %}
+
+    <a href="{% url 'product_list' %}" class="btn">
+        ← Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Fashion Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f7f5;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #171717;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d6a66a;
+        }
+
+        /* PAGE */
+        .page-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .section h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* ORDER ITEMS */
+        .item {
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .item-details {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .item-price {
+            color: #a47742;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .total-box span:first-child {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .total-amount {
+            color: #a47742;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* FORM */
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 20px 0 10px;
+        }
+
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            background: white;
+        }
+
+        textarea {
+            height: 125px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        select:focus {
+            border-color: #b58b5a;
+        }
+
+        .place-order {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .place-order:hover {
+            background: #a47742;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8c6842;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .secure-note {
+            margin-top: 18px;
+            color: #777;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #171717;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 27px;
+            }
+
+            .section {
+                padding: 22px;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            FASHION STORE
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/cart/">🛒 Cart</a>
+            <a href="/wishlist/">❤️ Wishlist</a>
+            <a href="/orders/">📦 My Orders</a>
+            <a href="/logout/">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- CHECKOUT -->
+    <main class="page-container">
+
+        <h1 class="page-title">Checkout</h1>
+
+        <p class="subtitle">
+            Review your order and complete your purchase.
+        </p>
+
+        <div class="checkout-layout">
+
+            <!-- ORDER SUMMARY -->
+            <section class="section">
+
+                <h2>🛍️ Order Summary</h2>
+
+                {% for item in items %}
+
+                    <div class="item">
+
+                        <div class="item-name">
+                            {{ item.product.name }}
+                        </div>
+
+                        {% if item.variant %}
+                            <div class="item-details">
+                                Size: {{ item.variant.get_size_display }}<br>
+                                Color: {{ item.variant.color }}<br>
+                            </div>
+                        {% endif %}
+
+                        <div class="item-details">
+                            Quantity: {{ item.quantity }}
+                        </div>
+
+                        <div class="item-price">
+                            ₹{{ item.total_price }}
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>Your cart is empty.</p>
+
+                {% endfor %}
+
+                <div class="total-box">
+
+                    <span>Order Total</span>
+
+                    <span class="total-amount">
+                        ₹{{ total }}
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- SHIPPING DETAILS -->
+            <section class="section">
+
+                <h2>📦 Shipping Details</h2>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <label for="shipping_address">
+                        Delivery Address
+                    </label>
+
+                    <textarea
+                        id="shipping_address"
+                        name="shipping_address"
+                        placeholder="Enter your complete shipping address"
+                        required
+                    ></textarea>
+
+                    <label for="payment_method">
+                        Payment Method
+                    </label>
+
+                    <select
+                        id="payment_method"
+                        name="payment_method"
+                        required
+                    >
+
+                        <option value="COD">
+                            Cash on Delivery
+                        </option>
+
+                        <option value="Razorpay">
+                            Razorpay
+                        </option>
+
+                        <option value="Stripe">
+                            Stripe
+                        </option>
+
+                    </select>
+
+                    <button type="submit" class="place-order">
+                        Place Order →
+                    </button>
+
+                </form>
+
+                <p class="secure-note">
+                    Please review your delivery details before placing your order.
+                </p>
+
+                <a href="{% url 'cart' %}" class="back-btn">
+                    ← Back to Cart
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Fashion Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
