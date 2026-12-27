@@ -88,3 +88,20 @@ This project was developed as part of a Python Full Stack Development internship
 B.Tech – Computer Science and Engineering (2028 Batch)  
 Cyber Security and Blockchain Technology  
 PACE Institute of Technology and Sciences
+## Internship Task Details
+
+- **Company:** Data Alcott Systems
+- **Internship:** Remote Python Full Stack
+- **Task ID:** PY-EC-004
+- **Student Code:** DAS-EC-004
+- **Task:** Fashion E-Commerce Store
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/rakeshbakkamunthala-crypto/ecommerce-project
+- **Task Submission Blog:** https://www.freeinternships.in/blog/
+- **Internship Task Instructions:** [Fashion E-Commerce Store – PY-EC-004](YOUR_TASK_PAGE_URL)
+
+## Implementation Note
+
+This project is implemented using Django and MySQL. The original task specifies FastAPI. This repository documents the Django implementation and its completed features; acceptance of the framework difference has not been confirmed.
