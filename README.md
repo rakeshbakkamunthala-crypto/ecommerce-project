@@ -98,7 +98,10 @@ PACE Institute of Technology and Sciences
 
 ## Project Links
 
+## Project Links
+
 - **GitHub Repository:** https://github.com/rakeshbakkamunthala-crypto/ecommerce-project
+- **YouTube Demo Video:** https://youtu.be/fmmRcm7dUrg
 - **Task Submission Blog:** https://www.freeinternships.in/blog/
 - **Internship Task Instructions:** [Fashion E-Commerce Store – PY-EC-004](YOUR_TASK_PAGE_URL)
 
